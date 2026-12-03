@@ -86,10 +86,14 @@ def api_call(method, path, payload=None, timeout=30):
             "the main service may not have the admin API yet." % path,
         )
     if resp.status_code >= 500:
+        # The main service is sick (e.g. its database is rebuilding) —
+        # plain words, and the error page is served with HTTP 200
+        # (see handle_api_error): the admin panel itself is healthy
+        # and must never 500 because the main service did.
         raise ApiError(
-            resp.status_code,
-            "Main search service error (HTTP %d) — try again in a minute."
-            % resp.status_code,
+            503,
+            "Main search service is having a database problem — "
+            "it heals itself, try again in a minute.",
         )
     if resp.status_code >= 400:
         raise ApiError(
@@ -122,11 +126,16 @@ def require_admin_key():
 
 @app.errorhandler(ApiError)
 def handle_api_error(err):
+    # An upstream failure (main service down or sick, HTTP 5xx) is
+    # the main service's problem, not this panel's: show the plain
+    # message with HTTP 200 so the admin panel never 500s. Real
+    # configuration errors (401/404) keep their own status.
+    http_status = 200 if err.status >= 500 else err.status
     return (
         render_template(
             "error.html", status=err.status, message=err.message
         ),
-        err.status,
+        http_status,
     )
 
 
