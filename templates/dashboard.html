@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Murshid Search Admin{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="lede">Murshid Search index-er obostha — ek jholok-e.</p>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">{{ stats.total_sites }}</div>
+    <div class="stat-label">Total Sites</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">{{ stats.total_pages }}</div>
+    <div class="stat-label">Total Pages Indexed</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num small">{{ last_crawled or "—" }}</div>
+    <div class="stat-label">Last Crawled</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h2>Recent Sites</h2>
+    <a class="btn btn-ghost" href="{{ url_for('sites') }}">All Sites &rarr;</a>
+  </div>
+  {% if recent %}
+  <ul class="site-list">
+    {% for s in recent %}
+    <li>
+      <span class="site-name">{{ s.name or s.url }}</span>
+      <span class="site-url">{{ s.url }}</span>
+      <span class="badge badge-{{ s.status }}">{{ s.status }}</span>
+      <span class="site-pages">{{ s.pages_indexed }} pages</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">Ekhono kono site nei — <a href="{{ url_for('bulk_add') }}">Multi-Link Add</a> diye shuru koro.</p>
+  {% endif %}
+</div>
+
+<div class="quick">
+  <a class="btn btn-primary" href="{{ url_for('add_site') }}">+ Add One Site</a>
+  <a class="btn btn-accent" href="{{ url_for('bulk_add') }}">+ Add Many Links At Once</a>
+</div>
+{% endblock %}

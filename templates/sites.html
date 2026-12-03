@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Sites — Murshid Search Admin{% endblock %}
+{% block content %}
+<h1>All Sites</h1>
+<p class="lede">Index-er sob site — search koro, recrawl koro, ba delete koro.</p>
+
+<form class="filter" method="get" action="{{ url_for('sites') }}">
+  <input name="q" type="search" placeholder="Search by URL or Name…" value="{{ query }}">
+  <button class="btn btn-primary" type="submit">Search</button>
+  {% if query %}<a class="btn btn-ghost" href="{{ url_for('sites') }}">Clear</a>{% endif %}
+</form>
+
+<div class="panel">
+  {% if sites %}
+  <table class="sites-table">
+    <thead>
+      <tr><th>URL</th><th>Name</th><th>Status</th><th>Pages</th><th>Last Crawled</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for s in sites %}
+      <tr>
+        <td class="cell-url"><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.url }}</a></td>
+        <td>{{ s.name or "—" }}</td>
+        <td><span class="badge badge-{{ s.status }}">{{ s.status }}</span></td>
+        <td>{{ s.pages_indexed }}</td>
+        <td>{{ s.last_crawled or "—" }}</td>
+        <td class="actions">
+          <form method="post" action="{{ url_for('recrawl') }}" style="display:inline">
+            <input type="hidden" name="id" value="{{ s.id }}">
+            <button class="btn btn-small" type="submit">Recrawl</button>
+          </form>
+          <form method="post" action="{{ url_for('delete_site') }}" style="display:inline" onsubmit="return confirm('Delete {{ s.url }}?');">
+            <input type="hidden" name="id" value="{{ s.id }}">
+            <button class="btn btn-small btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">Kono site pelam na{% if query %} — "{{ query }}" diye kichu milche na{% endif %}. <a href="{{ url_for('bulk_add') }}">Multi-Link Add</a> diye add koro.</p>
+  {% endif %}
+</div>
+{% endblock %}

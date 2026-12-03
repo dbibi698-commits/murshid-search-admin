@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Add Site — Murshid Search Admin{% endblock %}
+{% block content %}
+<h1>Add One Site</h1>
+<p class="lede">Ekta URL add koro — Name na dile page-er title theke auto niye nebe.</p>
+
+<div class="panel">
+  <form method="post" action="{{ url_for('add_site') }}">
+    <label for="url">Website URL *</label>
+    <input id="url" name="url" type="url" placeholder="https://example.com" required autofocus>
+
+    <label for="name">Name (optional)</label>
+    <input id="name" name="name" type="text" placeholder="Example Site — khali rakhle title theke auto hobe">
+
+    <button class="btn btn-primary" type="submit">Add Site</button>
+  </form>
+</div>
+
+<p class="hint">Onek gulo link ekbare add korte chaile <a href="{{ url_for('bulk_add') }}">Multi-Link Add</a> use koro.</p>
+{% endblock %}

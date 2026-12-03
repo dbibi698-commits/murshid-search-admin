@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Multi-Link Add — Murshid Search Admin{% endblock %}
+{% block content %}
+<h1>Multi-Link Add</h1>
+<p class="lede">Onek gulo link ekbare add koro — proti line-e ekta URL. Eitai headline feature: 10-ta hok ba 500-ta, ekbare submit korlei hobe.</p>
+
+{% if result %}
+<div class="panel result-panel">
+  <h2>Result</h2>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num">{{ result.submitted }}</div><div class="stat-label">Submitted</div></div>
+    <div class="stat-card"><div class="stat-num">{{ result.added }}</div><div class="stat-label">Added</div></div>
+    <div class="stat-card"><div class="stat-num">{{ result.failed|length }}</div><div class="stat-label">Failed</div></div>
+  </div>
+  {% if result.failed %}
+  <p class="failed-head">Failed URLs:</p>
+  <ul class="failed-list">
+    {% for f in result.failed %}
+    <li>{{ f.url if f is mapping else f }}{% if f is mapping and f.error %} — {{ f.error }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <a class="btn btn-ghost" href="{{ url_for('sites') }}">Sites table-e dekho &rarr;</a>
+</div>
+{% endif %}
+
+<div class="panel">
+  <form method="post" action="{{ url_for('bulk_add') }}">
+    <label for="urls">URLs — ek line-e ekta</label>
+    <textarea id="urls" name="urls" rows="14" placeholder="https://example.com&#10;https://wikipedia.org&#10;https://bbc.com" required autofocus></textarea>
+    <button class="btn btn-accent" type="submit">Add All Links</button>
+  </form>
+</div>
+
+<p class="hint">Duplicate line auto ignore hobe. Add howar por site-gulo background-e crawl hobe — search-e aste ektu somoy lagte pare.</p>
+{% endblock %}

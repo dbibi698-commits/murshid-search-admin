@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Error {{ status }} — Murshid Search Admin{% endblock %}
+{% block content %}
+<div class="panel error-panel">
+  <h1>Something Went Wrong (HTTP {{ status }})</h1>
+  <p class="error-msg">{{ message }}</p>
+  <div class="quick">
+    <a class="btn btn-primary" href="javascript:history.back()">Go Back</a>
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Dashboard</a>
+  </div>
+</div>
+{% endblock %}

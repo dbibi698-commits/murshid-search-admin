@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Google Search — Murshid Search Admin{% endblock %}
+{% block content %}
+<h1>Google Search</h1>
+<p class="lede">Murshid Search-er Google Programmable Search Engine — read-only info.</p>
+
+<div class="panel">
+  <h2>Search Engine ID (cx)</h2>
+  <p class="cx"><code>{{ cx }}</code></p>
+  <p class="hint">Ei ID diyei Murshid Search-er Web tab Google theke result ane.</p>
+  <div class="quick">
+    <a class="btn btn-primary" href="{{ control_panel }}" target="_blank" rel="noopener">Open Control Panel &nearr;</a>
+    <a class="btn btn-ghost" href="{{ public_page }}" target="_blank" rel="noopener">Open Public Test Page &nearr;</a>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Kemne kaj kore</h2>
+  <ul class="notes">
+    <li>Main search app-er <strong>Web tab</strong> ei engine ID + Google Custom Search JSON API diye Google result dekhay.</li>
+    <li>Free tier: dine 100-ta search porjonto (JSON API). Public test page-er kono daily limit nei.</li>
+    <li>Ekhan theke URL add korle seta <strong>sob user-er kache instant pouche jay</strong> — sobai eki shared index search kore.</li>
+  </ul>
+</div>
+{% endblock %}

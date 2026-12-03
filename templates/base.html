@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Murshid Search — Admin{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">Murshid Search <em>Admin</em></span>
+  </a>
+  <nav class="nav">
+    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{{ url_for('add_site') }}" class="{% if request.endpoint == 'add_site' %}active{% endif %}">Add Site</a>
+    <a href="{{ url_for('bulk_add') }}" class="{% if request.endpoint == 'bulk_add' %}active{% endif %}">Multi-Link Add</a>
+    <a href="{{ url_for('sites') }}" class="{% if request.endpoint == 'sites' %}active{% endif %}">Sites</a>
+    <a href="{{ url_for('google_search') }}" class="{% if request.endpoint == 'google_search' %}active{% endif %}">Google Search</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <p class="private-note">Admin URL — do not share.</p>
+  <p class="foot-sub">Murshid Search Admin &middot; URLs added here reach ALL users instantly — everyone searches the same shared index.</p>
+</footer>
+</body>
+</html>

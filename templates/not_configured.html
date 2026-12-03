@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Not Configured — Murshid Search Admin{% endblock %}
+{% block content %}
+<div class="panel error-panel">
+  <h1>Admin Panel Not Configured</h1>
+  <p class="lede">ADMIN_API_KEY set kora hoyni — tai main search service-er sathe kotha bola jachhe na.</p>
+  <ol class="notes">
+    <li>Render dashboard-e <strong>murshid-search-admin</strong> service-e jao.</li>
+    <li>Environment-e <code>ADMIN_API_KEY</code> add koro (main service-er key-r sathe milte hobe).</li>
+    <li>Save koro — service nije theke redeploy hobe.</li>
+  </ol>
+  <p class="hint">Main service: <code>{{ main_api_base }}</code></p>
+</div>
+{% endblock %}
